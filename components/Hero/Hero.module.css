@@ -1,5 +1,5 @@
 .hero { position: relative; isolation: isolate; min-height: 100svh; display: flex; align-items: center; overflow: hidden; background: var(--ink); color: var(--cream); }
-.scene { position: absolute; inset: -5% 0; z-index: 0; background-color: var(--ink); background-size: cover; background-position: center; }
+.scene { position: absolute; inset: -5% 0; z-index: 0; background-color: var(--ink); background-size: cover; background-position: center; will-change: transform; }
 .scene::after { content: ""; position: absolute; inset: 0; background: radial-gradient(55% 45% at 78% 22%, rgba(60, 120, 200, .45), transparent 70%), radial-gradient(40% 35% at 15% 85%, rgba(255, 107, 91, .22), transparent 70%); }
 .content { position: relative; padding: 150px 0 60px; }
 .title, .text { position: relative; z-index: 2; }
@@ -14,3 +14,7 @@
 .trust { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(244, 237, 224, .18); font-size: .95rem; }
 .trust li { display: flex; align-items: center; gap: 10px; }
 .trust svg { color: var(--aqua); }
+@media (max-width: 720px) {
+  .content { padding: 120px 0 40px; }
+  .trust { margin-top: 40px; }
+}

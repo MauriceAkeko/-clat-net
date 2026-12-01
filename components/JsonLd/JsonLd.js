@@ -2,13 +2,16 @@ import { SITE, SEO, AREAS } from "@/data/site";
 import { SERVICES } from "@/data/services";
 import { FAQ } from "@/data/faq";
 
-// Aide Google à afficher l'entreprise (carte, téléphone, horaires) et la FAQ dans les résultats.
+// Aide Google à afficher l'entreprise (carte, téléphone, horaires).
 // Volontairement SANS note/avis agrégés : Google sanctionne les avis non vérifiables.
+// Le type "CleaningService" n'existe pas dans schema.org : on utilise HomeAndConstructionBusiness (sous-type de LocalBusiness).
+const hours = SITE.hoursSchema;
+
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "CleaningService",
+      "@type": "HomeAndConstructionBusiness",
       "@id": `${SEO.url}/#entreprise`,
       name: SITE.name,
       description: SEO.description,
@@ -16,12 +19,17 @@ const schema = {
       image: `${SEO.url}${SEO.ogImage}`,
       telephone: `+${SITE.whatsapp}`,
       email: SITE.email,
-      address: { "@type": "PostalAddress", addressLocality: "Abidjan", addressRegion: "Abidjan", addressCountry: "CI", streetAddress: SITE.address },
+      // Pas de rue inventée : ville et pays suffisent, la zone desservie est précisée par areaServed
+      address: { "@type": "PostalAddress", addressLocality: "Abidjan", addressCountry: "CI" },
       geo: { "@type": "GeoCoordinates", ...SEO.geo },
       areaServed: AREAS.map((name) => ({ "@type": "Place", name: `${name}, Abidjan` })),
-      openingHoursSpecification: [
-        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "07:30", closes: "19:00" },
-      ],
+      ...(hours
+        ? {
+            openingHoursSpecification: [
+              { "@type": "OpeningHoursSpecification", dayOfWeek: hours.days, opens: hours.opens, closes: hours.closes },
+            ],
+          }
+        : {}),
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Services de nettoyage",

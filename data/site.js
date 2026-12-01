@@ -2,11 +2,17 @@ export const SITE = {
   name: "Éclat Net",
   tagline: "Le propre, sans y penser.",
   description: "Nettoyage de maisons, bureaux et locaux professionnels à Abidjan. Devis gratuit en 24 h.",
-  whatsapp: "8616651752871", // chiffres uniquement, avec l'indicatif pays
-  phoneDisplay: "+86 166 5175 2871",
+  whatsapp: "8616651752871", // À REMPLACER : chiffres uniquement, indicatif 225 puis le numéro (ex. 2250707070707)
+  phoneDisplay: "+86 166 5175 2871", // À REMPLACER : ex. "+225 07 07 07 07 07"
   email: "contact@eclatnet.ci",
   address: "Cocody, Abidjan",
   hours: "Lun - Sam : 7h30 - 19h",
+  // Mêmes horaires pour Google (à garder cohérents avec la ligne ci-dessus)
+  hoursSchema: {
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "07:30",
+    closes: "19:00",
+  },
 };
 
 export const NAV_LINKS = [
@@ -20,8 +26,8 @@ export const NAV_LINKS = [
 export const HERO = {
   title: "Nettoyage professionnel à Abidjan : maisons, bureaux et commerces.",
   text: "Une équipe formée, du matériel professionnel et un devis clair en moins de 24 h, à Cocody, au Plateau, à Marcory et dans tout Abidjan.",
-  image: "/images/hero.png",
-  badge: { value: "4,9/5", label: "sur 200+ avis clients" },
+  image: "/images/hero.png", // conseil : convertissez en .webp ou .avif (moins de 300 Ko) puis changez ce chemin
+  badge: null, // quand vous aurez de vrais avis : { value: "4,8/5", label: "sur 37 avis Google" }
   trust: [
     { icon: "shield", label: "Équipe assurée" },
     { icon: "clock", label: "Ponctualité garantie" },
@@ -29,9 +35,30 @@ export const HERO = {
   ],
 };
 
+// ---------- Adresse du site : tolérante aux erreurs de saisie ----------
+// Accepte "eclatnet-abidjan.vercel.app", "https://eclatnet-abidjan.vercel.app/"
+// ou une valeur vide, sans jamais faire planter le build.
+const LOCAL_URL = "http://localhost:3000";
+
+function normalizeUrl(value) {
+  const raw = (value || "").trim();
+  if (!raw) return LOCAL_URL;
+  const withProtocol = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  try {
+    return new URL(withProtocol).origin; // retire aussi le slash final et les chemins
+  } catch {
+    return LOCAL_URL;
+  }
+}
+
+// Priorité : votre variable, puis l'adresse de production fournie par Vercel, puis localhost
+const SITE_URL = normalizeUrl(
+  process.env.NEXT_PUBLIC_SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL
+);
+
 // ---------- SEO (modifiez ici, tout le site suit) ----------
 export const SEO = {
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  url: SITE_URL,
   title: "Nettoyage à Abidjan : maisons et bureaux | Éclat Net",
   titleTemplate: "%s | Éclat Net",
   description: "Entreprise de nettoyage à Abidjan : maisons, bureaux, vitres, canapés, fin de chantier. Équipe assurée, matériel pro. Devis gratuit sur WhatsApp en 24 h.",
