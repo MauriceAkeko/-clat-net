@@ -1,0 +1,16 @@
+.header { position: fixed; inset: 16px 0 auto 0; z-index: 95; display: flex; justify-content: center; pointer-events: none; padding: 0 16px; }
+.pill { pointer-events: auto; display: flex; align-items: center; gap: 32px; padding: 8px 8px 8px 26px; border-radius: 999px; background: rgba(10, 17, 40, .55); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border: 1px solid rgba(255, 255, 255, .14); color: var(--cream); }
+.logo { font-family: var(--font-title); font-weight: 800; font-size: 1.25rem; text-decoration: none; letter-spacing: -.02em; }
+.nav { display: flex; gap: 26px; }
+.nav a { text-decoration: none; font-size: .95rem; opacity: .8; transition: opacity .2s, color .2s; }
+.nav a:hover { opacity: 1; color: var(--coral); }
+.cta { padding: 11px 22px; }
+.burger { display: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--coral); color: var(--ink); font-size: 1.1rem; cursor: pointer; place-items: center; }
+.menu { position: fixed; inset: 0; z-index: 90; background: var(--ink); color: var(--cream); display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 0 8vw; }
+.menu a { font-family: var(--font-title); font-weight: 800; font-size: clamp(2.4rem, 11vw, 4.5rem); text-decoration: none; letter-spacing: -.03em; }
+.menu a:last-child { color: var(--coral); }
+@media (max-width: 860px) {
+  .nav, .cta { display: none; }
+  .burger { display: grid; }
+  .pill { gap: 16px; padding: 6px 6px 6px 22px; width: 100%; justify-content: space-between; }
+}

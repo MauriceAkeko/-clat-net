@@ -1,0 +1,3 @@
+.fog { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; cursor: crosshair; touch-action: pan-y; transition: opacity 1.4s var(--ease); }
+.gone { opacity: 0; pointer-events: none; }
+@media (pointer: coarse) { .fog { pointer-events: none; } }

@@ -1,0 +1,39 @@
+:root {
+  --ink: #0a1128;
+  --navy: #14213d;
+  --navy-soft: #1d2f55;
+  --cream: #f4ede0;
+  --coral: #ff6b5b;
+  --coral-dark: #e9503f;
+  --aqua: #8eebdd;
+  --white: #fff;
+  --muted: #5b6580;
+  --radius: 22px;
+  --max: 1240px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-padding-top: 20px; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { font-family: var(--font-body), system-ui, sans-serif; background: var(--cream); color: var(--navy); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-title), system-ui, sans-serif; line-height: 1.02; letter-spacing: -0.03em; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+::selection { background: var(--coral); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+.container { width: min(var(--max), 100% - 48px); margin-inline: auto; }
+.section { padding: 120px 0; }
+.btn { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 16px 30px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid transparent; cursor: pointer; font-size: 1rem; font-family: inherit; transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .25s; }
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: scale(.97); }
+.btnPrimary { background: var(--coral); color: var(--ink); }
+.btnPrimary:hover { background: #ff8174; box-shadow: 0 14px 34px rgba(255, 107, 91, .45); }
+.btnGhost { border-color: rgba(244, 237, 224, .45); background: rgba(255, 255, 255, .06); backdrop-filter: blur(8px); color: var(--cream); }
+.btnGhost:hover { background: rgba(255, 255, 255, .16); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 200; background: var(--coral); color: var(--ink); padding: 10px 16px; border-radius: 10px; font-weight: 700; }
+.skip:focus { top: 12px; }
+@media (max-width: 720px) { .section { padding: 80px 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

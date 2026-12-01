@@ -1,0 +1,11 @@
+.section { position: relative; background: var(--cream); }
+.sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; }
+.track { display: flex; align-items: center; gap: 28px; padding: 0 8vw; will-change: transform; }
+.intro { flex: 0 0 min(82vw, 560px); }
+.intro > * { margin-bottom: 0; }
+.card { flex: 0 0 min(78vw, 400px); height: min(66vh, 520px); display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 30px; border-radius: 32px; color: var(--cream); background-color: var(--navy); background-size: cover; background-position: center; transform: rotate(var(--r)); transition: transform .6s var(--ease); position: relative; }
+.card:hover { transform: rotate(0deg) translateY(-12px); }
+.icon { position: absolute; top: 26px; left: 26px; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: var(--coral); color: var(--ink); font-size: 1.2rem; }
+.card h3 { font-size: 1.9rem; font-weight: 800; }
+.card p { color: rgba(244, 237, 224, .8); }
+.progress { position: absolute; left: 8vw; right: 8vw; bottom: 36px; height: 4px; border-radius: 4px; background: var(--coral); transform-origin: left; }
