@@ -24,7 +24,9 @@ const FIELDS = [
 // puis dirigé vers WhatsApp quand la réponse du serveur arrive.
 function openWhatsApp(popup, url) {
   if (popup && !popup.closed) {
-    try { popup.opener = null; } catch {}
+    try {
+      popup.opener = null;
+    } catch {}
     popup.location.href = url;
   } else {
     window.location.assign(url); // repli : même onglet
@@ -100,3 +102,56 @@ export default function QuoteForm() {
               name: f.name,
               value: values[f.name],
               onChange,
+              "aria-invalid": !!errors[f.name],
+              "aria-describedby": errors[f.name] ? errId : undefined,
+              autoComplete: f.autoComplete,
+              inputMode: f.inputMode,
+            };
+            return (
+              <div key={f.name} className={`${styles.field} ${f.wide ? styles.wide : ""}`}>
+                <label htmlFor={id}>
+                  {rule.label}
+                  {rule.optional && <em> (facultatif)</em>}
+                </label>
+                {f.type === "select" ? (
+                  <select {...common}>
+                    <option value="">Choisir…</option>
+                    {Object.entries(f.options).map(([k, label]) => (
+                      <option key={k} value={k}>{label}</option>
+                    ))}
+                  </select>
+                ) : f.type === "textarea" ? (
+                  <textarea rows={4} maxLength={rule.max} {...common} />
+                ) : (
+                  <input type={f.type} maxLength={rule.max} {...common} />
+                )}
+                {errors[f.name] && <small id={errId} role="alert">{errors[f.name]}</small>}
+              </div>
+            );
+          })}
+
+          {/* Champ piège anti-robots : invisible pour les humains */}
+          <input
+            className={styles.trap}
+            name="website"
+            value={values.website}
+            onChange={onChange}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
+
+          <div className={`${styles.wide} ${styles.footer}`}>
+            <button type="submit" className="btn btnPrimary" disabled={status === "sending"}>
+              <FaWhatsapp /> {status === "sending" ? "Envoi…" : QUOTE_SECTION.submit}
+            </button>
+            {status === "sent" && (
+              <p role="status">Merci ! WhatsApp s'est ouvert avec votre demande. Envoyez le message pour finaliser.</p>
+            )}
+            {serverError && <p role="alert" className={styles.err}>{serverError}</p>}
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+}
